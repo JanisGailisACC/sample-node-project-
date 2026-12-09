@@ -1,5 +1,6 @@
 import express from 'express';
 import patientRouter from './routes/patientRouter.js';
+import swaggerUiDist from 'swagger-ui-dist';
 
 const app = express(); 
 app.use(express.json());
@@ -10,6 +11,9 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/v1', patientRouter);
+
+app.use('/api-docs', express.static('docs'));
+app.use('/api-docs', express.static(swaggerUiDist.absolutePath()));
 
 app.use((error, req, res, next) => {
     console.error(error);
